@@ -58,7 +58,7 @@
 
 export const APP_CONFIG = {
   restaurantName: 'Taquería VESO',
-  whatsappNumber: '5214871005818', // Formato internacional sin '+' ni espacios (+52 1 487 100 5818)
+  whatsappNumber: '524871005818', // Formato internacional WhatsApp México (52 + 4871005818)
   slaWarningMinutes: 10,
   slaCriticalMinutes: 15,
   pins: {
