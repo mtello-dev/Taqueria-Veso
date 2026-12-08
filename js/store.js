@@ -317,8 +317,21 @@ class VesoStore {
   async _bootstrap() {
     this.fb = await initFirebaseServices();
     if (this.fb) {
-      this.mode = 'firebase';
-      await this._initFirebaseSync();
+      try {
+        this.mode = 'firebase';
+        await this._initFirebaseSync();
+      } catch (err) {
+        console.error('[VESO] Error conectando Firestore, usando respaldo local:', err);
+        this.mode = 'local';
+        this.fb = null;
+        this._initLocalSync();
+        showToast(
+          'Aviso de Firestore',
+          'Verifica que Cloud Firestore esté creado y con permisos de lectura/escritura. Operando en modo local.',
+          'warn',
+          6000
+        );
+      }
     } else {
       this.mode = 'local';
       this._initLocalSync();
@@ -393,50 +406,88 @@ class VesoStore {
   async _initFirebaseSync() {
     const { db, fs } = this.fb;
 
-    // Seed inicial si la colección menu_items está vacía
+    // Seed inicial rápido con writeBatch si menu_items está vacía
     const menuSnap = await fs.getDocs(fs.collection(db, 'menu_items'));
     if (menuSnap.empty) {
       const seedMenu = buildSeedMenu();
-      for (const item of seedMenu) {
-        await fs.setDoc(fs.doc(db, 'menu_items', item.id), item);
-      }
+      const batch = fs.writeBatch(db);
+      seedMenu.forEach((item) => {
+        batch.set(fs.doc(db, 'menu_items', item.id), item);
+      });
+      await batch.commit();
+      this.state.menu = seedMenu;
+    } else {
+      this.state.menu = menuSnap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => String(a.id).localeCompare(String(b.id)));
     }
 
     const invSnap = await fs.getDocs(fs.collection(db, 'inventory'));
     if (invSnap.empty) {
       const seedInv = buildSeedInventory();
-      for (const inv of seedInv) {
-        await fs.setDoc(fs.doc(db, 'inventory', inv.id), inv);
-      }
+      const batch = fs.writeBatch(db);
+      seedInv.forEach((inv) => {
+        batch.set(fs.doc(db, 'inventory', inv.id), inv);
+      });
+      await batch.commit();
+      this.state.inventory = seedInv;
+    } else {
+      this.state.inventory = invSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
     }
 
-    fs.onSnapshot(fs.collection(db, 'menu_items'), (snap) => {
-      this.state.menu = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      this._emit('menu');
-    });
+    const onErr = (col) => (err) => {
+      console.error(`[VESO Firestore ${col}]`, err);
+    };
 
-    fs.onSnapshot(fs.collection(db, 'orders'), (snap) => {
-      const prevIds = new Set(this.state.orders.map((o) => o.id));
-      const orders = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const newest = orders.find((o) => !prevIds.has(o.id) && o.status === 'pending');
-      this.state.orders = orders;
-      this._emit(newest ? 'new_order' : 'orders', newest || null);
-    });
+    fs.onSnapshot(
+      fs.collection(db, 'menu_items'),
+      (snap) => {
+        this.state.menu = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+        this._emit('menu');
+      },
+      onErr('menu_items')
+    );
 
-    fs.onSnapshot(fs.collection(db, 'inventory'), (snap) => {
-      this.state.inventory = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      this._emit('inventory');
-    });
+    let ordersInitialized = false;
+    fs.onSnapshot(
+      fs.collection(db, 'orders'),
+      (snap) => {
+        const prevIds = new Set(this.state.orders.map((o) => o.id));
+        const orders = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const newest = ordersInitialized
+          ? orders.find((o) => !prevIds.has(o.id) && o.status === 'pending')
+          : null;
+        ordersInitialized = true;
+        this.state.orders = orders;
+        this._emit(newest ? 'new_order' : 'orders', newest || null);
+      },
+      onErr('orders')
+    );
 
-    fs.onSnapshot(fs.collection(db, 'audit_logs'), (snap) => {
-      this.state.audit = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-        .slice(0, 120);
-      this._emit('audit');
-    });
+    fs.onSnapshot(
+      fs.collection(db, 'inventory'),
+      (snap) => {
+        this.state.inventory = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        this._emit('inventory');
+      },
+      onErr('inventory')
+    );
+
+    fs.onSnapshot(
+      fs.collection(db, 'audit_logs'),
+      (snap) => {
+        this.state.audit = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          .slice(0, 120);
+        this._emit('audit');
+      },
+      onErr('audit_logs')
+    );
   }
 
   /* ---------- Suscripción reactiva ---------- */

@@ -68,12 +68,13 @@ export const APP_CONFIG = {
 };
 
 export const firebaseConfig = {
-  apiKey: 'TU_API_KEY',
-  authDomain: 'tu-proyecto.firebaseapp.com',
-  projectId: 'tu-proyecto',
-  storageBucket: 'tu-proyecto.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: '1:000000000000:web:0000000000000000000000',
+  apiKey: 'AIzaSyC7B6LbNonY2A1udYFynYOIriEeZfQfsWU',
+  authDomain: 'taqueria-veso.firebaseapp.com',
+  projectId: 'taqueria-veso',
+  storageBucket: 'taqueria-veso.firebasestorage.app',
+  messagingSenderId: '249380703401',
+  appId: '1:249380703401:web:f268d70cba3844c4d56db8',
+  measurementId: 'G-SRY3TZRP82',
 };
 
 /**
