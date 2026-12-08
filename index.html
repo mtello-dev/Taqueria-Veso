@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taquería VESO — Al Trompo y a la Plancha | Pedidos y KDS</title>
+  <meta name="description" content="Taquería VESO: Tacos, Tortas, Gringas, Volcanes, Indios y Aguas Frescas preparados al momento. Haz tu pedido en línea." />
+  <meta name="theme-color" content="#121212" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       MÓDULO A: SITIO PÚBLICO PARA CLIENTES
+       ====================================================================== -->
+  <div id="customer-view">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#inicio" class="brand" aria-label="Taquería VESO Inicio">
+          <div class="brand-mark">🌮</div>
+          <div class="brand-text">
+            <span class="brand-title">TAQUERÍA VESO</span>
+            <span class="brand-sub">Trompo &amp; Plancha</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#menu">Menú</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#ubicacion">Horarios</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="sync-pill" id="customer-sync-pill" title="Estado de sincronización en tiempo real">
+            <span class="sync-dot"></span>
+            <span id="customer-sync-label">En vivo</span>
+          </div>
+
+          <button type="button" class="staff-trigger" id="btn-open-pin-nav" title="Acceso para personal de cocina y administración">
+            🔐 <span>Cocina</span>
+          </button>
+
+          <button type="button" class="cart-nav-btn" id="btn-open-cart-nav" aria-label="Abrir carrito de pedido">
+            <span>🛒 Pedido</span>
+            <span class="cart-badge" id="nav-cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner de seguimiento de pedido activo -->
+    <div class="active-order-banner hidden" id="active-order-banner">
+      <div class="container active-order-banner-inner">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="badge badge-gold">🔥 Pedido Activo</span>
+          <strong id="banner-order-folio">#VESO-000</strong>
+          <span id="banner-order-status" class="badge badge-fire">Pendiente</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-open-active-tracker">
+          Ver seguimiento en vivo →
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">🔥 Abierto hoy • Sabor nocturno al momento</div>
+          <h1>
+            El auténtico sabor de <span class="highlight">Taquería VESO</span>
+          </h1>
+          <p class="hero-desc">
+            Carne jugosa a la plancha, pastor recién cortado del trompo, tortillas calientes y salsas de la casa. Arma tu orden personalizada y envíala directo a nuestra cocina en tiempo real.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">🌮 Ver Menú</a>
+            <button type="button" class="btn btn-secondary" id="btn-hero-order">🛒 Hacer Pedido</button>
+            <button type="button" class="btn btn-secondary" id="btn-track-folio">🔎 Rastrear Folio</button>
+          </div>
+
+          <div class="hero-badges">
+            <span class="hero-badge-item">🍽️ Para comer aquí</span>
+            <span class="hero-badge-item">🛍️ Para llevar</span>
+            <span class="hero-badge-item">⚡ Preparado al momento</span>
+          </div>
+        </div>
+
+        <aside class="hero-showcase" aria-label="Favoritos de la casa">
+          <div class="hero-showcase-header">
+            <strong style="font-family:var(--font-display);font-size:1.08rem;">⭐ Favoritos de la noche</strong>
+            <span class="badge badge-lime">Al momento</span>
+          </div>
+          <div class="showcase-list">
+            <div class="showcase-row">
+              <div class="showcase-row-info">
+                <div class="showcase-emoji">🌮</div>
+                <div>
+                  <strong>Tacos al Pastor / Bistec</strong>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);">Con queso +$5.00</div>
+                </div>
+              </div>
+              <span class="showcase-price">$18.00</span>
+            </div>
+            <div class="showcase-row">
+              <div class="showcase-row-info">
+                <div class="showcase-emoji">🧀</div>
+                <div>
+                  <strong>Gringa Especial VESO</strong>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);">Tortilla de harina gigante + doble queso</div>
+                </div>
+              </div>
+              <span class="showcase-price">$80.00</span>
+            </div>
+            <div class="showcase-row">
+              <div class="showcase-row-info">
+                <div class="showcase-emoji">🌋</div>
+                <div>
+                  <strong>Volcanes Doraditos</strong>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);">Tostada a la plancha + queso fundido</div>
+                </div>
+              </div>
+              <span class="showcase-price">$22.00</span>
+            </div>
+            <div class="showcase-row">
+              <div class="showcase-row-info">
+                <div class="showcase-emoji">🥖</div>
+                <div>
+                  <strong>Tortas de la Casa</strong>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);">Telera dorada con la carne de tu elección</div>
+                </div>
+              </div>
+              <span class="showcase-price">$70.00</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Menú Interactivo -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Menú Interactivo</h2>
+            <p class="section-subtitle">Disponibilidad sincronizada al instante con nuestra cocina. Toca cualquier platillo para personalizarlo.</p>
+          </div>
+          <div id="menu-stats-badge" class="badge badge-lime">Cargando menú...</div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Categorías del menú">
+            <!-- Renderizado dinámicamente -->
+          </div>
+
+          <div class="menu-search-row">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="menu-search-input" placeholder="Buscar pastor, bistec, horchata, jarritos..." aria-label="Buscar platillo o bebida" />
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="toggle-hide-soldout" style="accent-color:var(--accent-fire);" />
+              Ocultar agotados
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Tarjetas de menú renderizadas dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades de la Casa -->
+    <section class="section" id="especialidades" style="background:#161616;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Especialidades de Taquería VESO</h2>
+            <p class="section-subtitle">Recetas perfeccionadas cada noche al calor del trompo y la plancha de acero.</p>
+          </div>
+        </div>
+
+        <div class="specialties-grid">
+          <article class="specialty-card">
+            <span class="emoji-lg">🧀</span>
+            <span class="badge badge-gold" style="width:fit-content;">Estrella de la Casa</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;">Gringa Especial</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Tortilla de harina recién dorada a la plancha, generosa capa de queso derretido y carne a elegir. Con la opción <strong>Especial (+$10)</strong> lleva porción extra de carne y queso gratinado.
+            </p>
+          </article>
+
+          <article class="specialty-card">
+            <span class="emoji-lg">🌋</span>
+            <span class="badge badge-fire" style="width:fit-content;">Crujiente &amp; Fundido</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;">Volcanes y Indios</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Base crujiente dorada al punto exacto, cubierta con queso fundido y tu proteína favorita: Pastor, Bistec, Chorizo, Barbacoa o Tripa bien doradita.
+            </p>
+          </article>
+
+          <article class="specialty-card">
+            <span class="emoji-lg">🔥</span>
+            <span class="badge badge-lime" style="width:fit-content;">Clásico Nocturno</span>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;">Pastor al Trompo &amp; Bistec</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Marinada tradicional de la casa con especias y achiote para nuestro pastor, y cortes seleccionados de bistec picados al momento. Sírvelos con todo, cebolla asada y salsa de árbol.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación, Horarios y Contacto -->
+    <section class="section" id="ubicacion">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Ubicación, Horarios y Contacto</h2>
+            <p class="section-subtitle">Visítanos para comer recién salido de la plancha o recoge tu pedido sin filas.</p>
+          </div>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-card">
+            <div class="info-item">
+              <span style="font-size:1.3rem;">📍</span>
+              <div>
+                <strong>Dirección</strong>
+                <p>Av. Gastronómica #240, Col. Centro, Ciudad de México (Esquina con Calle del Fuego).</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span style="font-size:1.3rem;">⏰</span>
+              <div>
+                <strong>Horarios de Servicio</strong>
+                <p>Martes a Domingo: 6:00 PM – 1:30 AM<br />Lunes: Descanso semanal.</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span style="font-size:1.3rem;">💳</span>
+              <div>
+                <strong>Formas de Pago</strong>
+                <p>Efectivo, Transferencia SPEI y Tarjeta de Débito/Crédito en caja.</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span style="font-size:1.3rem;">📲</span>
+              <div>
+                <strong>Contacto Directo</strong>
+                <p>Pedidos y eventos: +52 55 1234 5678</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <a href="https://wa.me/525512345678?text=Hola%20Taquer%C3%ADa%20VESO%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20men%C3%BA" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+                💬 Escribir por WhatsApp
+              </a>
+              <a href="#menu" class="btn btn-secondary btn-sm">🌮 Ir al Menú</a>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <iframe
+              title="Ubicación Taquería VESO"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-99.145%2C19.428%2C-99.125%2C19.440&amp;layer=mapnik&amp;marker=19.434%2C-99.135">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:var(--text-primary);">Taquería VESO</strong> © <span id="footer-year">2026</span>. Todos los derechos reservados.
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Plataforma POS &amp; KDS en tiempo real.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="staff-trigger" id="btn-open-pin-footer">
+            🔐 Acceso Cocina / Staff
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Barra flotante del carrito -->
+    <button type="button" class="floating-cart-bar hidden" id="floating-cart-bar">
+      <span id="floating-cart-summary">🛒 0 artículos</span>
+      <span id="floating-cart-total" style="font-family:var(--font-mono);">$0.00 →</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       MÓDULO B: PANEL OPERATIVO DE COCINA Y ADMINISTRACIÓN (KDS)
+       ====================================================================== -->
+  <div id="kds-view" class="kds-shell hidden">
+    <header class="kds-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-mark" style="width:36px;height:36px;font-size:1.1rem;">🔥</div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;">
+            VESO KDS <span id="kds-role-badge" class="badge badge-gold" style="margin-left:6px;">Cocina</span>
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);" id="kds-sync-status">Sincronizado en tiempo real</div>
+        </div>
+      </div>
+
+      <nav class="kds-nav" aria-label="Secciones KDS">
+        <button type="button" class="kds-nav-btn active" data-kds-tab="board">📋 Comandas <span class="badge badge-fire" id="kds-pending-badge">0</span></button>
+        <button type="button" class="kds-nav-btn" data-kds-tab="menu">🌮 Menú &amp; 86'd</button>
+        <button type="button" class="kds-nav-btn" data-kds-tab="inventory">🥩 Insumos</button>
+        <button type="button" class="kds-nav-btn" data-kds-tab="analytics">📊 Métricas &amp; Corte</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-kds-sound" title="Activar o silenciar alertas sonoras">🔊 Sonido: ON</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-kds-test-order" title="Generar comanda de prueba">+ Comanda Prueba</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-kds-to-customer">🌐 Ver Sitio</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btn-kds-logout">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <main class="kds-main">
+      <!-- TAB 1: TABLERO KANBAN / KDS -->
+      <section id="kds-tab-board">
+        <div class="kds-toolbar">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span class="badge badge-fire">🟠 Pendiente</span>
+            <span class="badge badge-gold">🟡 En Preparación (SLA ≥10m)</span>
+            <span class="badge badge-lime">🟢 Listo para Entregar</span>
+            <span class="badge badge-danger">🔴 Crítico (SLA ≥15m)</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-closed-orders">
+              Ver Entregados / Cancelados (<span id="kds-closed-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="kanban-grid">
+          <div class="kanban-col" data-status="pending">
+            <div class="kanban-col-header">
+              <span>🟠 Pendientes</span>
+              <span class="badge badge-fire" id="col-count-pending">0</span>
+            </div>
+            <div id="kanban-col-pending" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+
+          <div class="kanban-col" data-status="preparing">
+            <div class="kanban-col-header">
+              <span>🟡 En Preparación</span>
+              <span class="badge badge-gold" id="col-count-preparing">0</span>
+            </div>
+            <div id="kanban-col-preparing" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+
+          <div class="kanban-col" data-status="ready">
+            <div class="kanban-col-header">
+              <span>🟢 Listo para Entregar</span>
+              <span class="badge badge-lime" id="col-count-ready">0</span>
+            </div>
+            <div id="kanban-col-ready" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Sección colapsable de entregados/cancelados del día -->
+        <div id="kds-closed-panel" class="hidden" style="margin-top:24px;">
+          <h3 style="font-family:var(--font-display);margin-bottom:12px;">📦 Pedidos Entregados y Cancelados (Hoy)</h3>
+          <div id="kds-closed-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GESTIÓN DE MENÚ Y 86'D -->
+      <section id="kds-tab-menu" class="hidden">
+        <div class="kds-toolbar">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;">Catálogo y Disponibilidad Rápida (86'd)</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Pausa proteínas completas o productos individuales al instante en el sitio público.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-add-menu-item">+ Nuevo Platillo / Bebida</button>
+        </div>
+
+        <!-- Interruptores rápidos por proteína -->
+        <div class="info-card" style="margin-bottom:20px;padding:16px;">
+          <strong style="font-size:0.9rem;color:var(--accent-gold);">⚡ Corte Rápido por Proteína (Pausa todos los platillos de esa carne)</strong>
+          <div id="protein-86-bar" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;"></div>
+        </div>
+
+        <div class="kds-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="kds-menu-search" placeholder="Filtrar catálogo..." />
+          </div>
+          <select id="kds-menu-cat-filter" class="form-select" style="width:auto;min-width:170px;">
+            <option value="Todos">Todas las categorías</option>
+            <option value="Tacos">Tacos</option>
+            <option value="Tortas">Tortas</option>
+            <option value="Gringas">Gringas</option>
+            <option value="Volcanes">Volcanes</option>
+            <option value="Indios">Indios</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Disponible</th>
+                <th>Platillo / Bebida</th>
+                <th>Categoría</th>
+                <th>Precio Base</th>
+                <th>Extra</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="kds-menu-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CONTROL DE INSUMOS CRÍTICOS -->
+      <section id="kds-tab-inventory" class="hidden">
+        <div class="kds-toolbar">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;">Control de Insumos Críticos</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Monitorea niveles de proteínas y tortillas en turno. Alerta automática bajo 25%.</p>
+          </div>
+        </div>
+        <div class="inventory-grid" id="kds-inventory-grid"></div>
+      </section>
+
+      <!-- TAB 4: MÉTRICAS, CORTE DE CAJA Y AUDITORÍA -->
+      <section id="kds-tab-analytics" class="hidden">
+        <div class="kds-toolbar">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;">Métricas del Turno, Corte de Caja y Auditoría</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Indicadores financieros en tiempo real y exportación a CSV.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input type="date" id="analytics-date-filter" class="form-input" style="width:auto;" />
+            <select id="analytics-status-filter" class="form-select" style="width:auto;">
+              <option value="all">Todos los estados</option>
+              <option value="pending">Pendiente</option>
+              <option value="preparing">En Preparación</option>
+              <option value="ready">Listo</option>
+              <option value="delivered">Entregado</option>
+              <option value="cancelled">Cancelado</option>
+            </select>
+            <button type="button" class="btn btn-lime" id="btn-export-csv">📥 Exportar Corte CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="analytics-kpi-grid"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px;">
+          <div class="info-card">
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;">📍 Desglose por Modalidad</h3>
+            <div id="analytics-modality-breakdown"></div>
+          </div>
+          <div class="info-card">
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;">💳 Desglose por Método de Pago</h3>
+            <div id="analytics-payment-breakdown"></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:10px;">📜 Historial de Pedidos</h3>
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Modalidad</th>
+                <th>Pago</th>
+                <th>Artículos</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Ticket</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-orders-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:10px;">🛡️ Registro de Auditoría Reciente</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fecha/Hora</th>
+                <th>Rol</th>
+                <th>Acción</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-audit-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODALES Y DRAWERS PERSONALIZADOS
+       ====================================================================== -->
+
+  <!-- Modal Configurador de Producto -->
+  <div id="modal-product-config" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="config-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="config-modal-title">Personalizar Platillo</h3>
+          <div id="config-modal-subtitle" style="font-size:0.84rem;color:var(--text-secondary);"></div>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="modal-product-config" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="form-label">Cantidad</span>
+          <div class="qty-stepper">
+            <button type="button" id="config-qty-minus">−</button>
+            <span id="config-qty-value">1</span>
+            <button type="button" id="config-qty-plus">+</button>
+          </div>
+        </div>
+
+        <!-- Extra opcional (Queso / Especial) -->
+        <div id="config-extra-section" class="hidden">
+          <span class="form-label" style="display:block;margin-bottom:6px;">Extra opcional</span>
+          <div class="extra-toggle-card" id="config-extra-toggle">
+            <div>
+              <strong id="config-extra-name">Con Queso</strong>
+              <div style="font-size:0.8rem;color:var(--text-secondary);">Añadir a cada pieza seleccionada</div>
+            </div>
+            <span class="badge badge-gold" id="config-extra-price">+$5.00</span>
+          </div>
+        </div>
+
+        <!-- Preparación (para alimentos) -->
+        <div id="config-prep-section">
+          <span class="form-label" style="display:block;margin-bottom:8px;">Preparación</span>
+          <div class="chip-group" id="config-prep-chips"></div>
+        </div>
+
+        <!-- Notas libres -->
+        <div class="form-group">
+          <label class="form-label" for="config-notes">Notas especiales para cocina (opcional)</label>
+          <textarea id="config-notes" class="form-textarea" rows="2" maxlength="160" placeholder="Ej. Salsa verde aparte, bien dorada la tortilla..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);">Subtotal</div>
+          <strong id="config-subtotal" class="price-tag">$0.00</strong>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-confirm-add-cart">Agregar al Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Carrito Inteligente -->
+  <div id="drawer-cart" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tu Pedido">
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">🛒 Tu Pedido</h3>
+        <button type="button" class="btn-icon" data-close-modal="drawer-cart" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cart-items-container" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <div id="cart-checkout-form" class="hidden" style="display:flex;flex-direction:column;gap:14px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <div class="form-group">
+            <label class="form-label" for="checkout-name">Tu Nombre *</label>
+            <input type="text" id="checkout-name" class="form-input" placeholder="Ej. Carlos Mendoza" maxlength="60" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Modalidad</span>
+            <div class="chip-group" id="checkout-modality-chips">
+              <button type="button" class="chip selected" data-modality="Para Aquí">🍽️ Para Aquí</button>
+              <button type="button" class="chip" data-modality="Para Llevar">🛍️ Para Llevar</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="checkout-table-group">
+            <label class="form-label" for="checkout-table">Número de Mesa (opcional)</label>
+            <input type="text" id="checkout-table" class="form-input" placeholder="Ej. Mesa 4" maxlength="20" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Método de Pago Estimado</span>
+            <div class="chip-group" id="checkout-payment-chips">
+              <button type="button" class="chip selected" data-payment="Efectivo">💵 Efectivo</button>
+              <button type="button" class="chip" data-payment="Transferencia">📲 Transferencia</button>
+              <button type="button" class="chip" data-payment="Tarjeta">💳 Tarjeta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--text-secondary);font-weight:600;">Total a pagar</span>
+          <strong id="cart-total-display" class="price-tag" style="font-size:1.4rem;">$0.00</strong>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-submit-order" style="width:100%;">
+          🔥 Enviar Pedido a Cocina
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Seguimiento de Pedido (Ticket Cliente) -->
+  <div id="modal-order-tracker" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tracker-folio-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-lime" style="margin-bottom:4px;">Seguimiento en tiempo real</span>
+          <h3 class="modal-title" id="tracker-folio-title">#VESO-000</h3>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="modal-order-tracker" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="tracker-modal-body"></div>
+      <div class="modal-footer" style="flex-wrap:wrap;justify-content:space-between;">
+        <button type="button" class="btn btn-whatsapp" id="btn-tracker-whatsapp">💬 Enviar copia por WhatsApp</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-order-tracker">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Rastrear por Folio -->
+  <div id="modal-folio-lookup" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">🔎 Rastrear mi Pedido</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-folio-lookup" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="lookup-folio-input">Ingresa tu folio (ej. #VESO-001 o 001)</label>
+          <input type="text" id="lookup-folio-input" class="form-input" placeholder="#VESO-001" />
+        </div>
+        <div id="lookup-folio-error" class="pin-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-folio-lookup">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-lookup">Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PIN Acceso Cocina / Staff -->
+  <div id="modal-pin" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="pin-modal-title">🔐 Acceso Cocina / Staff</h3>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Ingresa tu PIN de 4 a 6 dígitos</div>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="modal-pin" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pin-display" id="pin-dots"></div>
+        <div class="pin-error" id="pin-error-msg"></div>
+        <div class="pin-keypad" id="pin-keypad">
+          <button type="button" class="pin-key" data-key="1">1</button>
+          <button type="button" class="pin-key" data-key="2">2</button>
+          <button type="button" class="pin-key" data-key="3">3</button>
+          <button type="button" class="pin-key" data-key="4">4</button>
+          <button type="button" class="pin-key" data-key="5">5</button>
+          <button type="button" class="pin-key" data-key="6">6</button>
+          <button type="button" class="pin-key" data-key="7">7</button>
+          <button type="button" class="pin-key" data-key="8">8</button>
+          <button type="button" class="pin-key" data-key="9">9</button>
+          <button type="button" class="pin-key key-action" data-key="clear">Limpiar</button>
+          <button type="button" class="pin-key" data-key="0">0</button>
+          <button type="button" class="pin-key key-action" data-key="back">⌫</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-pin-submit" style="width:100%;">Ingresar al KDS</button>
+        <div style="font-size:0.74rem;color:var(--text-muted);text-align:center;">
+          Demo: PIN Cocina <code>2026</code> • PIN Admin <code>9026</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ticket Térmico de Comanda -->
+  <div id="modal-thermal-ticket" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">🧾 Comanda Térmica</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-thermal-ticket" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="thermal-print-area" class="thermal-ticket"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-thermal-ticket">Cerrar</button>
+        <button type="button" class="btn btn-primary" id="btn-print-thermal">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nota de Cocina / Cancelación -->
+  <div id="modal-kds-prompt" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="kds-prompt-title">Acción de Comanda</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-kds-prompt" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="kds-prompt-desc" style="font-size:0.88rem;color:var(--text-secondary);"></p>
+        <div class="form-group">
+          <label class="form-label" for="kds-prompt-input" id="kds-prompt-label">Detalle</label>
+          <textarea id="kds-prompt-input" class="form-textarea" rows="3" maxlength="200"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-kds-prompt">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-kds-prompt-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal CRUD de Menú -->
+  <div id="modal-menu-crud" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="crud-modal-title">Nuevo Platillo / Bebida</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-menu-crud" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="form-menu-crud">
+        <div class="modal-body">
+          <input type="hidden" id="crud-item-id" />
+          <div class="form-group">
+            <label class="form-label" for="crud-name">Nombre del producto *</label>
+            <input type="text" id="crud-name" class="form-input" required placeholder="Ej. Taco de Suadero" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="crud-category">Categoría *</label>
+              <select id="crud-category" class="form-select" required>
+                <option value="Tacos">Tacos</option>
+                <option value="Tortas">Tortas</option>
+                <option value="Gringas">Gringas</option>
+                <option value="Volcanes">Volcanes</option>
+                <option value="Indios">Indios</option>
+                <option value="Bebidas">Bebidas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="crud-price">Precio Base (MXN) *</label>
+              <input type="number" id="crud-price" class="form-input" min="1" step="0.5" required placeholder="18" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="crud-protein">Proteína / Subtipo</label>
+              <input type="text" id="crud-protein" class="form-input" placeholder="Ej. Pastor, Bistec, Agua Fresca" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="crud-icon">Ícono (Emoji)</label>
+              <input type="text" id="crud-icon" class="form-input" value="🌮" maxlength="4" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="crud-extra-label">Nombre del Extra (opcional)</label>
+              <input type="text" id="crud-extra-label" class="form-input" placeholder="Ej. Con Queso" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="crud-extra-price">Precio Extra (MXN)</label>
+              <input type="number" id="crud-extra-price" class="form-input" min="0" step="0.5" value="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="crud-desc">Descripción</label>
+            <textarea id="crud-desc" class="form-textarea" rows="2" placeholder="Describe brevemente el platillo..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-menu-crud">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación Genérica -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirm-title">Confirmar acción</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-confirm" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="color:var(--text-secondary);font-size:0.92rem;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-confirm">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts modulares (ES Modules, 100% compatible con GitHub Pages) -->
+  <script type="module" src="./js/customer-ui.js"></script>
+  <script type="module" src="./js/kitchen-kds.js"></script>
+</body>
+</html>
