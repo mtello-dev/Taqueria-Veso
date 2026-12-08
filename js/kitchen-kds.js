@@ -733,9 +733,10 @@ function renderAnalyticsTab() {
     .join('');
 
   // Desglose por Pago
-  const payCounts = { Efectivo: 0, Transferencia: 0, Tarjeta: 0 };
+  const payCounts = { Efectivo: 0, 'Transferencia SPEI': 0 };
   validOrders.forEach((o) => {
-    payCounts[o.paymentMethod] = (payCounts[o.paymentMethod] || 0) + o.totalCents;
+    const key = o.paymentMethod === 'Transferencia' ? 'Transferencia SPEI' : o.paymentMethod;
+    payCounts[key] = (payCounts[key] || 0) + o.totalCents;
   });
 
   document.getElementById('analytics-payment-breakdown').innerHTML = Object.entries(payCounts)
